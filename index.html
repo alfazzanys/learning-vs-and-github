@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width,initial-scale=1">
+	<title>سيرة ذاتية — اسمك</title>
+	<style>
+		:root{--bg:#f3f6f9;--card:#ffffff;--accent:#0b66c3;--muted:#6b7280}
+		*{box-sizing:border-box}
+		html,body{height:100%;margin:0;font-family:Tahoma, Arial, "Segoe UI", Roboto}
+		body{background:var(--bg);display:flex;align-items:center;justify-content:center;padding:28px}
+		.container{width:100%;max-width:900px}
+		.cv{background:var(--card);border-radius:10px;overflow:hidden;display:grid;grid-template-columns:320px 1fr;box-shadow:0 10px 30px rgba(2,6,23,0.08)}
+		@media(max-width:760px){.cv{grid-template-columns:1fr}}
+		.side{background:linear-gradient(180deg,#f7fbff,#ffffff);padding:26px}
+		.main{padding:26px}
+		.name{font-size:22px;font-weight:700;margin:0 0 6px}
+		.title{color:var(--muted);margin:0 0 14px}
+		.photo{width:96px;height:96px;border-radius:12px;background:linear-gradient(135deg,#dbeafe,#bfdbfe);display:inline-block;margin-bottom:12px}
+		.section{margin-bottom:18px}
+		.section h3{margin:0 0 8px;font-size:15px;color:var(--accent)}
+		.muted{color:var(--muted);font-size:14px}
+		.skill{background:#eef6ff;color:var(--accent);display:inline-block;padding:6px 10px;border-radius:999px;margin:4px 6px 0 0;font-size:13px}
+		.item{margin-bottom:10px}
+		.job{font-weight:600}
+		.dates{color:var(--muted);font-size:13px}
+		.controls{display:flex;gap:8px;justify-content:flex-start;margin-top:12px}
+		.btn{padding:8px 12px;border-radius:8px;border:none;cursor:pointer;background:var(--accent);color:#fff;font-size:14px}
+		.ghost{background:transparent;border:1px solid #e6eefc;color:var(--accent)}
+		/* print */
+		@media print{body{background:#fff} .controls{display:none} .cv{box-shadow:none;max-width:100%}}
+	</style>
+</head>
+<body>
+	<div class="container">
+		<div class="cv">
+			<aside class="side">
+				<div style="display:flex;gap:12px;align-items:center;justify-content:flex-start">
+					<div class="photo" aria-hidden></div>
+					<div>
+						<div class="name">اسمك الكامل</div>
+						<div class="title">مسمى وظيفي / مهندس برمجيات</div>
+					</div>
+				</div>
+
+				<div class="section">
+					<h3>معلومات الاتصال</h3>
+					<div class="muted">📍 المدينة، البلد</div>
+					<div class="muted">✉️ email@example.com</div>
+					<div class="muted">📞 +966 5X XXX XXXX</div>
+					<div class="muted">🔗 github.com/username</div>
+				</div>
+
+				<div class="section">
+					<h3>المهارات</h3>
+					<div>
+						<span class="skill">HTML</span>
+						<span class="skill">CSS</span>
+						<span class="skill">JavaScript</span>
+						<span class="skill">React</span>
+						<span class="skill">Node.js</span>
+					</div>
+				</div>
+
+				<div class="section">
+					<h3>اللغات</h3>
+					<div class="muted">العربية — اللغة الأم</div>
+					<div class="muted">الإنجليزية — جيد</div>
+				</div>
+			</aside>
+
+			<main class="main">
+				<div class="section">
+					<h3>ملخص شخصي</h3>
+					<p class="muted">مهندس برمجيات مع خبرة في تطوير واجهات المستخدم وبناء واجهات خلفية خفيفة الوزن. شغوف بحل المشكلات وبناء تطبيقات قابلة للصيانة.</p>
+				</div>
+
+				<div class="section">
+					<h3>الخبرات العملية</h3>
+					<div class="item">
+						<div class="job">مطوِّر واجهات أمامية — اسم الشركة</div>
+						<div class="dates">2022 — الآن</div>
+						<div class="muted">عملت على بناء تطبيقات ويب تفاعلية باستخدام React و تحسين الأداء وتجربة المستخدم.</div>
+					</div>
+
+					<div class="item">
+						<div class="job">مهندس برمجيات مبتدئ — شركة سابقة</div>
+						<div class="dates">2020 — 2022</div>
+						<div class="muted">المساهمة في مشاريع صغيرة وبناء REST APIs وصيانة الكود.</div>
+					</div>
+				</div>
+
+				<div class="section">
+					<h3>التعليم</h3>
+					<div class="item">
+						<div class="job">بكالوريوس في علوم الحاسب — الجامعة</div>
+						<div class="dates">2016 — 2020</div>
+					</div>
+				</div>
+
+				<div class="section">
+					<h3>مشاريع مختارة</h3>
+					<div class="item">
+						<div class="job">مشروع مدير المهام — <span class="muted">React + Firebase</span></div>
+						<div class="muted">تطبيق لإدارة المهام بميزات: تسجيل مستخدمين، حفظ في السحابة، وإشعارات.</div>
+					</div>
+				</div>
+
+				<div class="controls">
+					<button class="btn" id="printBtn">طباعة / تنزيل PDF</button>
+					<button class="btn ghost" id="editBtn">تحرير النصوص</button>
+				</div>
+			</main>
+		</div>
+	</div>
+
+	<script>
+		document.getElementById('printBtn').addEventListener('click', () => window.print());
+		document.getElementById('editBtn').addEventListener('click', () => {
+			alert('لتعديل النص: افتح ملف `index.html` وحرّر المحتوى داخل العناصر النصية.');
+		});
+	</script>
+</body>
+</html>
