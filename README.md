@@ -65,6 +65,3 @@ git push origin master
 
 > نص مقتبس لتمييز فكرة مهمة.
 
----
-
-للمعاينة محليًا: افتح `README.md` في VS Code ثم اضغط `Ctrl+Shift+V` لمعاينته كـ Markdown، أو ارفع الملف إلى GitHub لعرضه هناك.
